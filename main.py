@@ -1,6 +1,13 @@
-def main():
-    print("Hello from openchat!")
 
+from ollama import chat
+from ollama import ChatResponse
 
-if __name__ == "__main__":
-    main()
+response: ChatResponse = chat(model='gemma3', messages=[
+  {
+    'role': 'user',
+    'content': 'What is Generative AI?',
+  },
+])
+print(response['message']['content'])
+# or access fields directly from the response object
+print(response.message.content)
